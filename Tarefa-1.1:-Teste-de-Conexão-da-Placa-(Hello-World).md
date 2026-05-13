@@ -1,5 +1,4 @@
 
-<img width="1295" height="470" alt="Atividade11" src="https://github.com/user-attachments/assets/ce070363-7ae1-4eb6-ba9a-d339c006bf97" />
 ## 1. Configurações da Arduino IDE
 Para estabelecer a comunicação entre o software e o hardware, as seguintes configurações foram aplicadas:
 * Placa: ESP32 Dev Module (ou modelo correspondente).
@@ -9,6 +8,9 @@ Para estabelecer a comunicação entre o software e o hardware, as seguintes con
 
 ## 2. Validação de Sucesso
 O firmware foi compilado e transferido com sucesso. Ao abrir o Monitor Serial na velocidade de 9600 baud, a mensagem de inicialização confirmou o funcionamento do hardware
+
+<img width="1295" height="470" alt="Atividade11" src="https://github.com/user-attachments/assets/ce070363-7ae1-4eb6-ba9a-d339c006bf97" />
+
 
 ## 3. Dificuldades e Soluções Aplicadas
 Durante a configuração no ambiente Linux, foram encontrados obstáculos de hardware e permissão, resolvidos conforme a lista abaixo:
