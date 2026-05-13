@@ -1,4 +1,5 @@
-<img width="1920" height="1080" alt="Screenshot_20260513_183701" src="https://github.com/user-attachments/assets/b0d54adf-c21f-4dc1-b289-5178aa9d5091" /># Validação do Ambiente e Conexão da Placa
+
+<img width="1295" height="470" alt="Atividade11" src="https://github.com/user-attachments/assets/ce070363-7ae1-4eb6-ba9a-d339c006bf97" />
 ## 1. Configurações da Arduino IDE
 Para estabelecer a comunicação entre o software e o hardware, as seguintes configurações foram aplicadas:
 * Placa: ESP32 Dev Module (ou modelo correspondente).
