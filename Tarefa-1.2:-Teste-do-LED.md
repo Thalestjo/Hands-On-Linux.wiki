@@ -25,5 +25,4 @@ Durante o desenvolvimento desta atividade, o grupo enfrentou dois desafios princ
 
 A divisão de tarefas para a execução desta atividade foi organizada da seguinte forma:
 
-Laura Belém: Montagem física do circuito na protoboard e desenvolvimento do código-fonte inicial e correção do bug de mapeamento do pino 22.
-Dério Oliveira: Implementação da lógica de finalização (laço no setup)
+Laura Belém e Dério Oliveira: Montagem física do circuito na protoboard e desenvolvimento do código-fonte inicial e correção do bug de mapeamento do pino 22  e Implementação da lógica de finalização (laço no setup)
