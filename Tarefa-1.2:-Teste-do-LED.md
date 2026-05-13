@@ -9,6 +9,30 @@ A montagem seguiu os seguintes passos:
 ## 3. Código-Fonte 
 O código abaixo foi configurado para piscar o LED 5 vezes e depois permanecer desligado, conforme solicitado nos requisitos de teste.
 
+¨¨¨C
+#define ledpin 22
+
+void blink_led(){
+    for (int i=0; i<5; i++){
+      digitalWrite(ledpin, HIGH);
+      delay(2000);
+      digitalWrite(ledpin, LOW);
+      delay(2000);
+    }
+  }
+
+void setup(){
+  Serial.begin(9600);
+  pinMode(ledpin, OUTPUT);
+  blink_led();
+  }
+
+
+void loop(){
+  }
+
+¨¨¨
+
 ## 4. Dificuldades Encontradas e Soluções
 
 Durante o desenvolvimento desta atividade, o grupo enfrentou dois desafios principais:
