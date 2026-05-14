@@ -14,13 +14,17 @@ Abaixo estão os registros das leituras obtidas durante os testes:
 
 ### Baixa Luminosidade (Sensor Coberto)
 Quando o sensor é coberto, a resistência do LDR aumenta, resultando em valores menores no ADC.
-*   **Leitura média:** ` - `
-*   *[Inserir Print do Monitor Serial aqui]*
+*   **Leitura média:** `612 - 929`
+<img width="76" height="447" alt="brilho_baixo" src="https://github.com/user-attachments/assets/f427f610-7662-4326-a229-5abea2783231" />
+<img width="300" height="447" alt="image" src="https://github.com/user-attachments/assets/72040b97-e310-4ffd-a06a-24dbddcfdaf0" />
+
 
 ### Alta Luminosidade (Luz Direta)
 Com incidência direta de luz, a resistência cai e o valor lido pelo ADC sobe.
 *   **Leitura média:** `3200 - 4095`
-*   *[Inserir Print do Monitor Serial aqui]*
+<img width="76" height="447" alt="valores_brilho_alto" src="https://github.com/user-attachments/assets/456368e6-c4a9-4b0e-bcaa-909b95970a2a" />
+<img width="300" height="447" alt="image" src="https://github.com/user-attachments/assets/13c5cb24-6a49-43cb-b5a1-3010f524d99d" />
+
 
 ## 3. Dificuldades Encontradas e Soluções
 
