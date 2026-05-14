@@ -6,9 +6,12 @@ Este documento detalha a implementação de um sensor de luz (LDR) utilizando co
 
 O LDR (*Light Dependent Resistor*) é um componente cuja resistência varia conforme a intensidade da luz. No entanto, o pino **ADC (Analog-to-Digital Converter)** do microcontrolador não mede resistência diretamente, mas sim **tensão (Volts)**.
 
-Para transformar a variação de resistência em variação de tensão, montamos um **Divisor de Tensão**:
-*   Sem o resistor de 10kΩ, o pino ADC leria sempre 3.3V (ou 0V), sem oscilação proporcional.
-*   Com o resistor adicional, criamos um equilíbrio onde a tensão se divide entre o LDR e o resistor fixo. Conforme a luz muda, a "fatia" da tensão que fica no ponto de leitura (GPIO) muda proporcionalmente, permitindo que o código identifique o nível de claridade.
+Para transformar a variação de resistência em variação de tensão, montamos um **Divisor de Tensão**: sem o resistor de 10kΩ, o pino ADC leria sempre 3.3V (ou 0V), sem oscilação proporcional, como mostrado na figura abaixo:
+
+
+**BOTA A FT DE QUANDO TA SEM RESISTR**
+
+Com o resistor adicional, criamos um equilíbrio onde a tensão se divide entre o LDR e o resistor fixo. Conforme a luz muda, a "fatia" da tensão que fica no ponto de leitura (GPIO) muda proporcionalmente, permitindo que o código identifique o nível de claridade.
 
 ## 2. Resultados do Monitor Serial
 
@@ -16,7 +19,7 @@ Abaixo estão os registros das leituras obtidas durante os testes:
 
 ### Baixa Luminosidade (Sensor Coberto)
 > Quando o sensor é coberto, a resistência do LDR aumenta, resultando em valores menores no ADC.
-*   **Leitura média:** `450 - 800`
+*   **Leitura média:** ` - `
 *   *[Inserir Print do Monitor Serial aqui]*
 
 ### Alta Luminosidade (Luz Direta)
