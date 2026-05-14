@@ -6,8 +6,8 @@ A montagem seguiu os seguintes passos:
 * **Pino GPIO 22:** obs: sem resistor para melhor brilho do LED
 * **GND:** Conectado ao catodo (terminal curto) do LED.
 
-<img width="3000" height="4000" alt="20260513_195817" src="https://github.com/user-attachments/assets/bc0d9ba5-89cb-4e46-9c6c-9fa733a05ddd" />
-<img width="3000" height="4000" alt="20260513_195815" src="https://github.com/user-attachments/assets/33284d53-1ce3-49cf-9809-0e49b9f439e6" />
+<img width="300" height="400" alt="20260513_195817" src="https://github.com/user-attachments/assets/bc0d9ba5-89cb-4e46-9c6c-9fa733a05ddd" />
+<img width="300" height="400" alt="20260513_195815" src="https://github.com/user-attachments/assets/33284d53-1ce3-49cf-9809-0e49b9f439e6" />
 
 
 ## 3. Código-Fonte 
