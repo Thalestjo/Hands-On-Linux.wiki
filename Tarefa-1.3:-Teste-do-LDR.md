@@ -33,4 +33,4 @@ Com incidência direta de luz, a resistência cai e o valor lido pelo ADC sobe.
     *   **Solução:** Optamos por migrar a conexão para a **porta GPIO 32**. A troca resolveu o problema, e as leituras passaram a ser consistentes e precisas.
 
 ## 5. Contribuições dos Integrantes
-Laura Belém e Dério Oliveira: Montagem do divisor de tensão e fiação física, Identificação da falha no pino 34 e remapeamento para o GPIO 32, Desenvolvimento do código de leitura e documentação na Wiki. |
+Laura Belém e Dério Oliveira: Montagem do divisor de tensão e fiação física, Identificação da falha no pino 34 e remapeamento para o GPIO 32, Desenvolvimento do código de leitura e documentação na Wiki. 
