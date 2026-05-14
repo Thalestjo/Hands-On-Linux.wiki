@@ -18,12 +18,12 @@ Com o resistor adicional, criamos um equilíbrio onde a tensão se divide entre 
 Abaixo estão os registros das leituras obtidas durante os testes:
 
 ### Baixa Luminosidade (Sensor Coberto)
-> Quando o sensor é coberto, a resistência do LDR aumenta, resultando em valores menores no ADC.
+Quando o sensor é coberto, a resistência do LDR aumenta, resultando em valores menores no ADC.
 *   **Leitura média:** ` - `
 *   *[Inserir Print do Monitor Serial aqui]*
 
 ### Alta Luminosidade (Luz Direta)
-> Com incidência direta de luz, a resistência cai e o valor lido pelo ADC sobe.
+Com incidência direta de luz, a resistência cai e o valor lido pelo ADC sobe.
 *   **Leitura média:** `3200 - 4095`
 *   *[Inserir Print do Monitor Serial aqui]*
 
