@@ -6,33 +6,14 @@ A montagem seguiu os seguintes passos:
 * **Pino GPIO 22:** obs: sem resistor para melhor brilho do LED
 * **GND:** Conectado ao catodo (terminal curto) do LED.
 
+<img width="3000" height="4000" alt="20260513_195817" src="https://github.com/user-attachments/assets/bc0d9ba5-89cb-4e46-9c6c-9fa733a05ddd" />
+<img width="3000" height="4000" alt="20260513_195815" src="https://github.com/user-attachments/assets/33284d53-1ce3-49cf-9809-0e49b9f439e6" />
+
+
 ## 3. Código-Fonte 
 O código abaixo foi configurado para piscar o LED 5 vezes e depois permanecer desligado, conforme solicitado nos requisitos de teste.
+<img width="506" height="535" alt="Screenshot_20260513_195625" src="https://github.com/user-attachments/assets/2c0248f3-6c1b-4202-8169-565383be4d0a" />
 
-¨¨¨C
-
-#define ledpin 22
-
-void blink_led(){
-    for (int i=0; i<5; i++){
-      digitalWrite(ledpin, HIGH);
-      delay(2000);
-      digitalWrite(ledpin, LOW);
-      delay(2000);
-    }
-  }
-
-void setup(){
-  Serial.begin(9600);
-  pinMode(ledpin, OUTPUT);
-  blink_led();
-  }
-
-
-void loop(){
-  }
-
-¨¨¨
 
 ## 4. Dificuldades Encontradas e Soluções
 
