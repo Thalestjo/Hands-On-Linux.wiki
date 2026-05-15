@@ -178,4 +178,4 @@ O Conversor Analógico-Digital (ADC) do ESP32 possui resolução de 12 bits, o q
 
 ## 5. Contribuição dos Integrantes
 
-* **Laura Belém e Dério Oliveira** Configuração do hardware,ódigo e escrita do relatório da Wiki.
+* **Laura Belém e Dério Oliveira** :Configuração do hardware,ódigo e escrita do relatório da Wiki.
