@@ -156,6 +156,17 @@ int ldrGetValue() {
 
 Aqui está a captura do fluxo de comunicação testados através do Monitor Serial da Arduino IDE:
 
+<img width="400" height="291" alt="image" src="https://github.com/user-attachments/assets/85b73db4-ea42-4330-95af-ab55cb2934d3" />
+<img width="450" height="291" alt="image" src="https://github.com/user-attachments/assets/be163a83-fbf5-44d3-bb1b-699c7371e547" />
+
+--- 
+
+<img width="400" height="291" alt="image" src="https://github.com/user-attachments/assets/59490bff-2479-4e1a-a63c-41f01ae27541" />
+<img width="450" height="291" alt="image" src="https://github.com/user-attachments/assets/f59edc1f-168d-46fd-90a7-0dbd40777859" />
+
+
+
+
 ## 3. Explicação sobre a Normalização de Dados
 
 Para garantir a interoperabilidade do protocolo (escala unificada de 0-100), o firmware realiza a conversão matemática de entrada e saída em duas frentes:
