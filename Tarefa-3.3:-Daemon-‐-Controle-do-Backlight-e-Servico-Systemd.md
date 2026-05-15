@@ -70,7 +70,7 @@ O daemon foi compilado, testado manualmente e instalado como serviço systemd co
 | 150 | 100% (clamp) | 1000 |
 
 <img width="964" height="995" alt="image" src="https://github.com/user-attachments/assets/6c411ea9-89c8-4270-a4f6-04ee58075fd6" />
-*Status do serviço e alteração do Mock*
+* Status do serviço e alteração do Mock *
 
 
 
