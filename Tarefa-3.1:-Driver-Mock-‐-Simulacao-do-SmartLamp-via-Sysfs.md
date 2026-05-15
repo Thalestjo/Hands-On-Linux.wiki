@@ -33,9 +33,7 @@ if (strcmp(attr_name, "led") == 0) {
 
 O módulo foi compilado e carregado com sucesso. Os testes de escrita e leitura confirmaram o funcionamento correto da interface sysfs:
 
-> *(Inserir aqui print da escrita em `/sys/kernel/smartlamp/ldr`)*
-
-> *(Inserir aqui print da leitura de `/sys/kernel/smartlamp/ldr`)*
+<img width="965" height="138" alt="image" src="https://github.com/user-attachments/assets/3d915bb7-caf1-45ae-9a45-97b2429abb2a" />
 
 ## 3. Dificuldades e Soluções Aplicadas
 
