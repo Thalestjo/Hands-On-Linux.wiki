@@ -52,9 +52,14 @@ O daemon foi compilado e executado com sucesso. Em um terminal, o daemon imprimi
 | 90 | 90 | Dentro do range 0–100 |
 | 150 | 100 | Limitado pelo `clamp()` |
 
-*(Inserir aqui print do daemon lendo o LDR no terminal)*
+<img width="965" height="475" alt="image" src="https://github.com/user-attachments/assets/9b2104ce-c363-440a-862a-46777581de8f" />
 
-*(Inserir aqui print alterando o LDR pelo mock e o daemon reagindo)*
+*Daemon lendo LDR*
+
+<img width="965" height="585" alt="image" src="https://github.com/user-attachments/assets/983b3054-54d6-41eb-b78e-5a02e25e0b61" />
+
+
+*Alterando ldr pelo Mock*
 
 ## 4. Dificuldades e Soluções Aplicadas
 
