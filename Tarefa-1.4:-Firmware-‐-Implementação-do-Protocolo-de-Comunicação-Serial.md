@@ -183,10 +183,10 @@ O Conversor Analógico-Digital (ADC) do ESP32 possui resolução de 12 bits, o q
 
 ## 4. Dificuldades Encontradas e Soluções Aplicadas
 
-* Problema na pinagem do LDR (Troca de portas):** Durante o desenvolvimento, o sensor LDR foi inicialmente conectado à porta `32` do ESP32. No entanto, devido a incompatibilidades ou instabilidades na leitura analógica durante os testes práticos, foi necessário alterar o sensor para a porta `34`. Essa mudança exigiu uma revisão no código e na fiação para garantir que o ADC1 fizesse a leitura correta.
-* Solução:** O pino foi redefinido no firmware (`int ldrPin = 34;`) e o circuito físico foi corrigido, reestabelecendo a consistência e a precisão das leituras.
+** Problema na pinagem do LDR (Troca de portas):** Durante o desenvolvimento, o sensor LDR foi inicialmente conectado à porta `32` do ESP32. No entanto, devido a incompatibilidades ou instabilidades na leitura analógica durante os testes práticos, foi necessário alterar o sensor para a porta `34`. Essa mudança exigiu uma revisão no código e na fiação para garantir que o ADC1 fizesse a leitura correta.
+** Solução:** O pino foi redefinido no firmware (`int ldrPin = 34;`) e o circuito físico foi corrigido, reestabelecendo a consistência e a precisão das leituras.
 ---
 
 ## 5. Contribuição dos Integrantes
 
-* **Laura Belém e Dério Oliveira** :Configuração do hardware,ódigo e escrita do relatório da Wiki.
+* **Laura Belém e Dério Oliveira** :Configuração do hardware,código e escrita do relatório da Wiki.
