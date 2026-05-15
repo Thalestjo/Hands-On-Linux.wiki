@@ -72,4 +72,4 @@ O daemon foi compilado e executado com sucesso. Em um terminal, o daemon imprimi
 
 ## 5. Contribuições dos Integrantes
 
-Thales José de Oliveira Assunção: Implementação das funções `read_int_file()` e `ldr_to_percent()`, compilação e testes do daemon em conjunto com o driver mock da Tarefa 3.1, e elaboração do relatório.
+Thales Assunção e Yago Campos: Implementação das funções `read_int_file()` e `ldr_to_percent()`, compilação e testes do daemon em conjunto com o driver mock da Tarefa 3.1, e elaboração do relatório.
