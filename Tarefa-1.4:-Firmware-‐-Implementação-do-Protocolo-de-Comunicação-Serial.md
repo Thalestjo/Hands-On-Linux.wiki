@@ -12,139 +12,148 @@ Abaixo está o código-fonte final do firmware desenvolvido para o ESP32, estrut
 // SmartLamp Firmware - ESP32
 // Protocolo Serial USB
 
-// Definição dos pinos de LED e LDR
-const int ledPin = 22;   // Pino digital com suporte a PWM para o LED
-const int ldrPin = 34;   // Pino analógico conectado ao LDR (ADC1_CH6 do ESP32)
+// Defina os pinos de LED e LDR
+int ledPin = 22;          // LED onboard (pode alterar conforme seu circuito)
+int ldrPin = 34;         // Pino analógico do LDR (ADC ESP32)
 
-// Variáveis de controle de estado
-int ledValue = 10;       // Valor atual da intensidade do LED (0-100)
-int ldrMax = 4000;       // Limite superior calibrado do ADC para o LDR (0-4095)
-int thresholdValue = 50; // Limiar de ativação automática do LED (0-100)
+// Valor atual do LED (0-100)
+int ledValue = 10;
 
-// Controle de tempo para envio periódico (Não-bloqueante)
+// Valor máximo do LDR (ajuste conforme testes reais)
+int ldrMax = 4000;
+
+// Threshold padrão
+int thresholdValue = 50;
+
+// Controle de envio periódico
 unsigned long lastLdrSend = 0;
-const unsigned long interval = 2000; // Intervalo de 2 segundos (2000ms)
+const unsigned long interval = 2000; // 2 segundos
+int initialValue = 0;
 
 void setup() {
-    // Inicialização da comunicação serial a 9600 bps
     Serial.begin(9600);
 
-    // Configuração dos modos dos pinos
     pinMode(ledPin, OUTPUT);
     pinMode(ldrPin, INPUT);
 
-    // Aplica o estado inicial do LED
-    ledUpdate();
+    analogWrite(ledPin, initialValue);
 
-    // Mensagem de inicialização do sistema
     Serial.printf("SmartLamp Initialized.\n");
 }
 
+// Função loop será executada infinitamente pelo ESP32
 void loop() {
-    // Passo 2: Captura e processamento de comandos via Serial
+    // Processa comandos da serial
     if (Serial.available() > 0) {
         String command = Serial.readStringUntil('\n');
-        command.trim(); // Remove espaços extras, \r ou caracteres invisíveis
-        
-        if (command.length() > 0) {
-            processCommand(command);
-        }
+        command.trim(); // remove espaços e \r
+        processCommand(command);
     }
 
-    // Passo 6: Envio automático do LDR e controle por threshold a cada 2 segundos
+    // Envio automático do LDR a cada 2 segundos
     if (millis() - lastLdrSend >= interval) {
         lastLdrSend = millis();
 
-        int currentLdr = ldrGetValue();
+        int ldrValue = ldrGetValue();
 
-        // Lógica de controle automático baseado no limiar (Threshold)
-        if (currentLdr < thresholdValue) {
+        // Controle automático por threshold
+        if (ldrValue < thresholdValue) {
             ledValue = 100;
         } else {
             ledValue = 0;
         }
-        ledUpdate();
 
-        // Transmissão periódica obrigatória pelo protocolo
+        ledUpdate(ledValue);
+
         Serial.print("RES GET_LDR ");
-        Serial.println(currentLdr);
+        Serial.println(ldrValue);
     }
 }
 
-// Passo 3: Processador de strings de comando
 void processCommand(String command) {
-    
-    // Comando: SET_LED X
+
+    // SET_LED X
     if (command.startsWith("SET_LED ")) {
         int value = command.substring(8).toInt();
 
         if (value >= 0 && value <= 100) {
             ledValue = value;
-            ledUpdate();
+            Serial.print("[DEBUG] ledValue: ");
+            Serial.println(ledValue);
+            ledUpdate(ledValue);
+
             Serial.println("RES SET_LED 1");
         } else {
             Serial.println("RES SET_LED -1");
         }
     }
 
-    // Comando: GET_LED
+    // GET_LED
     else if (command == "GET_LED") {
         Serial.print("RES GET_LED ");
         Serial.println(ledValue);
     }
 
-    // Comando: GET_LDR
+    // GET_LDR
     else if (command == "GET_LDR") {
-        int currentLdr = ldrGetValue();
+        int ldrValue = ldrGetValue();
+
         Serial.print("RES GET_LDR ");
-        Serial.println(currentLdr);
+        Serial.println(ldrValue);
     }
 
-    // Comando: SET_THRESHOLD X
+    // SET_THRESHOLD X
     else if (command.startsWith("SET_THRESHOLD ")) {
         int value = command.substring(14).toInt();
 
         if (value >= 0 && value <= 100) {
             thresholdValue = value;
+
             Serial.println("RES SET_THRESHOLD 1");
         } else {
             Serial.println("RES SET_THRESHOLD -1");
         }
     }
 
-    // Comando: GET_THRESHOLD
+    // GET_THRESHOLD
     else if (command == "GET_THRESHOLD") {
         Serial.print("RES GET_THRESHOLD ");
         Serial.println(thresholdValue);
     }
 
-    // Tratamento de comandos inválidos
+    // Comando inválido
     else {
         Serial.println("ERR Unknown command.");
     }
 }
 
-// Passo 4: Atualização física do LED usando PWM
-void ledUpdate() {
-    // Normalização/Conversão de escala (0-100 para 0-255)
+// Função para atualizar o valor do LED
+int ledUpdate(int ledValue) {
+    // Converte de 0-100 para 0-255
     int pwmValue = map(ledValue, 0, 100, 0, 255);
     
-    // Proteção de saturação de bordas
+    // Garante limites válidos
     pwmValue = constrain(pwmValue, 0, 255);
 
-    // Escrita analógica simulada por PWM no ESP32
+    Serial.print("[DEBUG] PWM Value: ");
+    Serial.println(pwmValue);
+
+    Serial.print("[DEBUG] ledPin: ");
+    Serial.println(ledPin);
+
     analogWrite(ledPin, pwmValue);
+    return 0;
 }
 
-// Passo 5: Leitura e normalização do LDR
+// Função para ler o valor do LDR
 int ldrGetValue() {
-    // Coleta do dado analógico bruto (ADC de 12 bits do ESP32: 0 a 4095)
+    // Leitura bruta do sensor
     int rawValue = analogRead(ldrPin);
 
-    // Garante que a leitura não ultrapasse o teto calibrado em testes
+    // Garante limite máximo
     rawValue = constrain(rawValue, 0, ldrMax);
 
-    // Normalização matemática para escala percentual (0 a 100)
+    // Normaliza para 0-100
     int normalizedValue = map(rawValue, 0, ldrMax, 0, 100);
 
     return normalizedValue;
