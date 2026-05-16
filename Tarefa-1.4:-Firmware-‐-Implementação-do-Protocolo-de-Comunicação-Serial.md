@@ -165,11 +165,15 @@ int ldrGetValue() {
 
 Aqui está a captura do fluxo de comunicação testados através do Monitor Serial da Arduino IDE:
 
+LDR COM LUZ
+
 <img width="400" height="291" alt="image" src="https://github.com/user-attachments/assets/85b73db4-ea42-4330-95af-ab55cb2934d3" />
 
 
 --- 
 
+
+LDR SEM LUZ
 <img width="400" height="291" alt="image" src="https://github.com/user-attachments/assets/59490bff-2479-4e1a-a63c-41f01ae27541" />
 
 
